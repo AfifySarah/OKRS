@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useCallback } from 'react';
-import { initialUsers, initialCycles, initialOkrs, initialNotifications, OKR_STATUS, ROLES } from '../data/initialData';
+import { initialUsers, initialCycles, initialOkrs, initialNotifications, initialStrategicStatements, OKR_STATUS, ROLES } from '../data/initialData';
 
 const AppContext = createContext();
 
@@ -9,6 +9,7 @@ export function AppProvider({ children }) {
   const [cycles, setCycles] = useState(initialCycles);
   const [okrs, setOkrs] = useState(initialOkrs);
   const [notifications, setNotifications] = useState(initialNotifications);
+  const [strategicStatements, setStrategicStatements] = useState(initialStrategicStatements);
 
   const currentUser = users.find(u => u.id === currentUserId);
 
@@ -184,6 +185,31 @@ export function AppProvider({ children }) {
     return newCycle;
   }, [users, addNotification]);
 
+  const addStrategicStatement = useCallback((statement, targetUserIds, cycleId) => {
+    const ss = {
+      id: `ss-${Date.now()}`,
+      createdBy: currentUserId,
+      statement,
+      cycleId,
+      cascadedTo: targetUserIds,
+      createdAt: new Date().toISOString(),
+    };
+    setStrategicStatements(prev => [...prev, ss]);
+    targetUserIds.forEach(userId => {
+      addNotification(userId, 'strategic', 'Strategic Statement Cascaded',
+        `${currentUser.name} has cascaded a strategic statement to you: "${statement.substring(0, 80)}${statement.length > 80 ? '...' : ''}"`);
+    });
+    return ss;
+  }, [currentUserId, currentUser, addNotification]);
+
+  const getStatementsForUser = useCallback((userId) => {
+    return strategicStatements.filter(ss => ss.cascadedTo.includes(userId));
+  }, [strategicStatements]);
+
+  const getStatementsByCreator = useCallback((userId) => {
+    return strategicStatements.filter(ss => ss.createdBy === userId);
+  }, [strategicStatements]);
+
   const value = {
     currentUser, currentUserId, setCurrentUserId, users,
     cycles, setCycles, addCycle,
@@ -191,6 +217,7 @@ export function AppProvider({ children }) {
     notifications, addNotification, markNotificationRead, markAllNotificationsRead,
     addComment, cascadeOkr,
     getUserById, getTeamMembers, getUserOkrs, getOkrsForReview,
+    strategicStatements, addStrategicStatement, getStatementsForUser, getStatementsByCreator,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

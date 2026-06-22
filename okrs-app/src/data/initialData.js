@@ -1,4 +1,5 @@
 export const ROLES = {
+  C_LEVEL: 'c_level',
   HR: 'hr',
   MANAGER: 'manager',
   SECOND_LEVEL_MANAGER: 'second_level_manager',
@@ -6,6 +7,7 @@ export const ROLES = {
 };
 
 export const ROLE_LABELS = {
+  [ROLES.C_LEVEL]: 'C-Level',
   [ROLES.HR]: 'HR',
   [ROLES.MANAGER]: 'Manager',
   [ROLES.SECOND_LEVEL_MANAGER]: '2nd Level Manager',
@@ -45,7 +47,48 @@ export const STATUS_COLORS = {
   [OKR_STATUS.COMPLETED]: 'bg-emerald-100 text-emerald-700',
 };
 
+export const initialStrategicStatements = [
+  {
+    id: 'ss-1',
+    createdBy: 'user-ceo',
+    statement: 'Drive 40% revenue growth through product-led expansion and enterprise sales acceleration.',
+    cycleId: 'cycle-1',
+    cascadedTo: ['user-1', 'user-2'],
+    createdAt: '2026-06-28T08:00:00Z',
+  },
+  {
+    id: 'ss-2',
+    createdBy: 'user-cto',
+    statement: 'Achieve platform scalability to support 10x current user base with zero-downtime deployments.',
+    cycleId: 'cycle-1',
+    cascadedTo: ['user-2'],
+    createdAt: '2026-06-29T10:00:00Z',
+  },
+];
+
 export const initialUsers = [
+  {
+    id: 'user-ceo',
+    name: 'Nadia Mansour',
+    email: 'nadia@company.com',
+    roles: [ROLES.C_LEVEL],
+    level: 'L10',
+    grade: 'Executive',
+    title: 'CEO',
+    department: 'Executive',
+    managerId: null,
+  },
+  {
+    id: 'user-cto',
+    name: 'Karim Darwish',
+    email: 'karim@company.com',
+    roles: [ROLES.C_LEVEL],
+    level: 'L10',
+    grade: 'Executive',
+    title: 'CTO',
+    department: 'Executive',
+    managerId: 'user-ceo',
+  },
   {
     id: 'user-1',
     name: 'Sarah Ahmed',
@@ -55,7 +98,7 @@ export const initialUsers = [
     grade: 'Senior',
     title: 'HR Director',
     department: 'Human Resources',
-    managerId: null,
+    managerId: 'user-ceo',
   },
   {
     id: 'user-2',
@@ -66,7 +109,7 @@ export const initialUsers = [
     grade: 'Director',
     title: 'VP Engineering',
     department: 'Engineering',
-    managerId: null,
+    managerId: 'user-cto',
   },
   {
     id: 'user-3',

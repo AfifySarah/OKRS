@@ -1,5 +1,5 @@
 import { useApp } from '../context/AppContext';
-import { Bell, Check, CheckCheck, Clock, Target, AlertTriangle } from 'lucide-react';
+import { Bell, Check, CheckCheck, Clock, Target, AlertTriangle, Crown } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 
 const typeIcons = {
@@ -9,6 +9,7 @@ const typeIcons = {
   rejection: AlertTriangle,
   reminder: Clock,
   cascade: Target,
+  strategic: Crown,
 };
 
 const typeColors = {
@@ -18,6 +19,7 @@ const typeColors = {
   rejection: 'text-red-500 bg-red-50',
   reminder: 'text-yellow-500 bg-yellow-50',
   cascade: 'text-purple-500 bg-purple-50',
+  strategic: 'text-amber-500 bg-amber-50',
 };
 
 export default function NotificationPanel({ onClose }) {

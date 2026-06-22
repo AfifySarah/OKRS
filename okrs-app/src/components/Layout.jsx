@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { ROLE_LABELS } from '../data/initialData';
-import { Bell, ChevronDown, User, Target, BarChart3, Settings, Users, ClipboardList } from 'lucide-react';
+import { Bell, ChevronDown, User, Target, BarChart3, Settings, Users, ClipboardList, Crown } from 'lucide-react';
 import NotificationPanel from './NotificationPanel';
 
 export default function Layout({ children, activeTab, onTabChange }) {
@@ -12,6 +12,9 @@ export default function Layout({ children, activeTab, onTabChange }) {
   const unreadCount = notifications.filter(n => n.userId === currentUserId && !n.read).length;
 
   const tabs = [];
+  if (currentUser.roles.includes('c_level')) {
+    tabs.push({ id: 'c_level', label: 'Strategic', icon: Crown });
+  }
   if (currentUser.roles.includes('employee')) {
     tabs.push({ id: 'employee', label: 'My OKRs', icon: Target });
   }

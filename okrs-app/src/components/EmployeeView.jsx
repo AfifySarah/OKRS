@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { Plus, ChevronDown, ChevronUp, MessageSquare, Send } from 'lucide-react';
+import { Plus, ChevronDown, ChevronUp, MessageSquare, Send, Crown } from 'lucide-react';
 import StatusBadge from './StatusBadge';
 import ProgressBar from './ProgressBar';
 import StepIndicator from './StepIndicator';
@@ -8,13 +8,14 @@ import RichTextEditor from './RichTextEditor';
 import OkrForm from './OkrForm';
 
 export default function EmployeeView() {
-  const { currentUser, currentUserId, getUserOkrs, submitOkr, addComment, getUserById, cycles } = useApp();
+  const { currentUser, currentUserId, getUserOkrs, submitOkr, addComment, getUserById, cycles, getStatementsForUser } = useApp();
   const [showForm, setShowForm] = useState(false);
   const [expandedOkr, setExpandedOkr] = useState(null);
   const [commentText, setCommentText] = useState('');
 
   const myOkrs = getUserOkrs(currentUserId);
   const activeCycle = cycles.find(c => c.status === 'active');
+  const myStatements = getStatementsForUser(currentUserId);
 
   const handleSubmitComment = (okrId) => {
     if (!commentText.trim()) return;
@@ -38,6 +39,26 @@ export default function EmployeeView() {
           <Plus className="w-4 h-4" /> New Objective
         </button>
       </div>
+
+      {myStatements.length > 0 && (
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-5">
+          <div className="flex items-center gap-2 mb-3">
+            <Crown className="w-5 h-5 text-amber-500" />
+            <h3 className="text-sm font-semibold text-amber-900">Strategic Statements from Leadership</h3>
+          </div>
+          <div className="space-y-2">
+            {myStatements.map(ss => {
+              const author = getUserById(ss.createdBy);
+              return (
+                <div key={ss.id} className="bg-white rounded-lg p-3 border border-amber-100">
+                  <p className="text-sm text-gray-800 font-medium leading-relaxed">"{ss.statement}"</p>
+                  <p className="text-xs text-amber-600 mt-1.5">— {author?.name}, {author?.title}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {showForm && (
         <OkrForm onClose={() => setShowForm(false)} />
